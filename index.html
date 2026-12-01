@@ -271,8 +271,10 @@
       <input id="c-nome" type="text" placeholder="Nome completo">
       <label for="c-tel">Telefone / WhatsApp</label>
       <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
+      <label for="c-end">Endereço de entrega (ou retirada)</label>
+      <input id="c-end" type="text" placeholder="Rua, número, bairro — ou 'vou retirar'">
       <label for="c-obs">Observações (opcional)</label>
-      <input id="c-obs" type="text" placeholder="Ex: sabores do açaí/salgado, retirada ou entrega...">
+      <input id="c-obs" type="text" placeholder="Ex: sabores do açaí/salgado, ponto de referência...">
     </div>
     <div class="drawer-rodape">
       <button class="btn" id="finalizar">Enviar pedido no WhatsApp</button>
@@ -288,8 +290,8 @@
   <script>
     var WHATS = "0000000000";
     var INSTA = "";
-    var PIX_CHAVE = "";
-    var PIX_TITULAR = "";
+    var PIX_CHAVE = "11992822029";
+    var PIX_TITULAR = "Neuza Maria Prestes de Oliveira";
     var ENDERECO = "";
     var qty = {};
 
@@ -475,12 +477,13 @@
         var it = qty[k];
         lines.push("• " + it.n + "x " + it.nome + (it.sub ? " (" + it.sub + ")" : "") + " — " + fmt(it.n * it.preco));
       }
-      var nome = val("c-nome"), tel = val("c-tel"), obs = val("c-obs");
+      var nome = val("c-nome"), tel = val("c-tel"), end = val("c-end"), obs = val("c-obs");
       var t = totalItens();
       var msg = "Olá! Gostaria de fazer um pedido no Cantinho da Nega 🍔:\n" + lines.join("\n");
       msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
       if (nome) msg += "\nNome: " + nome;
       if (tel) msg += "\nTelefone: " + tel;
+      if (end) msg += "\nEndereço: " + end;
       if (obs) msg += "\nObservações: " + obs;
       if (PIX_CHAVE) msg += "\n\n💳 Pagamento via Pix\nChave: " + PIX_CHAVE + "\nTitular: " + PIX_TITULAR;
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
